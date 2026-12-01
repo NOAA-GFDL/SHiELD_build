@@ -82,12 +82,12 @@ echo ' '
 echo 'Checking out files for: '$config_name
 echo ' '
 
-release="main"
+release="FV3-202611-test"
 
 fv3_release=$release
 phy_release=$release
 fms_release="2026.03"
-fms_c_release="2026.03"
+fms_c_release="ifx_shield"
 drivers_release=$release
 land_release="2025.04"
 stoch_release="gfdl/shield"
@@ -98,7 +98,7 @@ git clone -b ${drivers_release}   https://github.com/NOAA-GFDL/atmos_drivers
 
 if [ $config_name = 'SHiELD' ] || [ $config_name = 'SHiEMOM' ] || [ $config_name = 'SHiEMOM_LM4' ] || [ $config_name = 'SHiELDDA' ] ; then
    git clone -b ${phy_release} https://github.com/NOAA-GFDL/SHiELD_physics
-   git clone -b ${fms_c_release} https://github.com/NOAA-GFDL/FMSCoupler
+   git clone -b ${fms_c_release} https://github.com/laurenchilutti/FMSCoupler
    git clone  https://github.com/NOAA-GFDL/ice_param
 fi
 
